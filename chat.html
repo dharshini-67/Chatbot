@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHardware Pro - Your Hardware Experts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .products-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            border-color: #667eea;
+        }
+
+        .product-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .price {
+            font-size: 1.3em;
+            color: #764ba2;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .chatbot-section {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .chatbot-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-header h2 {
+            font-size: 1.5em;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message.bot {
+            text-align: left;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .user .message-bubble {
+            background: #667eea;
+            color: white;
+        }
+
+        .bot .message-bubble {
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: bounce 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .chatbot-section {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔧 TechHardware Pro</h1>
+    </div>
+
+    <div class="container">
+        <div class="products-section">
+            <h2>Featured Hardware Products</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="askAboutProduct('processors')">
+                    <h3>🖥️ Processors (CPUs)</h3>
+                    <p>High-performance processors for gaming and professional workloads</p>
+                    <div class="price">$199 - $899</div>
+                </div>
+                <div class="product-card" onclick="askAboutProduct('graphics cards')">
+                    <h3>🎮 Graphics Cards</h3>
+                    <p>Powerful GPUs for gaming, rendering, and AI applications</p>
+                    <div class="price">$299 - $1,899</div>
+                </div>
+                <div class="product-card" onclick="askAboutProduct('motherboards')">
+                    <h3>⚡ Motherboards</h3>
+                    <p>Premium motherboards with advanced features and connectivity</p>
+                    <div class="price">$149 - $699</div>
+                </div>
+                <div class="product-card" onclick="askAboutProduct('RAM')">
+                    <h3>💾 RAM Memory</h3>
+                    <p>Fast DDR4 and DDR5 memory modules for optimal performance</p>
+                    <div class="price">$49 - $399</div>
+                </div>
+                <div class="product-card" onclick="askAboutProduct('storage')">
+                    <h3>💽 Storage Drives</h3>
+                    <p>SSDs and HDDs with large capacity and fast speeds</p>
+                    <div class="price">$59 - $499</div>
+                </div>
+                <div class="product-card" onclick="askAboutProduct('power supplies')">
+                    <h3>⚡ Power Supplies</h3>
+                    <p>Reliable PSUs with efficient power delivery and modular cables</p>
+                    <div class="price">$79 - $299</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chatbot-section">
+            <div class="chatbot-container">
+                <div class="chat-header">
+                    <h2>💬 Hardware Assistant</h2>
+                    <p style="font-size: 0.9em; margin-top: 5px;">Ask me anything about hardware!</p>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-bubble">
+                            Hello! I'm your hardware expert assistant. I can help you with specifications, recommendations, compatibility questions, and technical details about processors, graphics cards, motherboards, RAM, storage, and power supplies. What would you like to know?
+                        </div>
+                    </div>
+                </div>
+                <div class="typing-indicator" id="typingIndicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Type your question here...">
+                        <button class="send-btn" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Knowledge base with multiple response variations
+        const knowledgeBase = {
+            processors: {
+                responses: [
+                    "CPUs are the brain of your computer! Modern processors like AMD Ryzen 9 7950X and Intel Core i9-13900K feature up to 16-24 cores, reaching speeds of 5.7GHz. They handle everything from basic tasks to heavy gaming and content creation. Key specs to consider: core count (more cores = better multitasking), clock speed (measured in GHz), cache size, and TDP (power consumption).",
+                    "Let me break down processors for you! Think of CPUs as the command center. Popular options include Intel's 13th/14th gen (excellent single-core performance, great for gaming) and AMD Ryzen 7000 series (amazing multi-core performance, ideal for productivity). When choosing, consider your workload: gamers need high clock speeds, content creators benefit from more cores. Socket compatibility with your motherboard is crucial!",
+                    "Processors have evolved tremendously! Today's CPUs use advanced architectures like Intel's hybrid design (P-cores for performance, E-cores for efficiency) or AMD's chiplet approach. Key factors: Cache memory (L1, L2, L3) speeds up data access, PCIe lanes determine expansion capabilities, and integrated graphics can save money if you don't need a dedicated GPU. Budget options like Ryzen 5 or i5 offer incredible value!"
+                ],
+                used: []
+            },
+            graphics: {
+                responses: [
+                    "Graphics cards are essential for visual computing! NVIDIA's RTX 40-series (RTX 4090, 4080) and AMD's RX 7900 series dominate the high-end market. GPUs handle rendering, gaming at high FPS, and AI tasks. Important specs: VRAM (8GB minimum for gaming, 12-24GB for professional work), CUDA/Stream processors, memory bandwidth, and ray tracing capabilities. Check your PSU wattage and case clearance!",
+                    "Let's talk GPUs! Modern graphics cards are powerhouses. NVIDIA excels in ray tracing and DLSS (AI upscaling), while AMD offers competitive prices and excellent rasterization. For 1080p gaming: RTX 4060 or RX 7600. For 4K: RTX 4080 or RX 7900 XT. Memory bus width affects bandwidth—256-bit or higher is ideal. Don't forget proper cooling and adequate PSU power connectors!",
+                    "Graphics cards have multiple uses beyond gaming! They accelerate 3D rendering in Blender, video editing in DaVinci Resolve, and machine learning with TensorFlow. Architecture matters: Ada Lovelace (NVIDIA) brings efficiency gains, RDNA 3 (AMD) improves performance-per-watt. Consider VRAM type (GDDR6 vs GDDR6X), DisplayPort/HDMI versions for monitor support, and warranty length for peace of mind."
+                ],
+                used: []
+            },
+            motherboards: {
+                responses: [
+                    "Motherboards are your system's foundation! They connect all components and determine upgrade paths. Modern boards use chipsets like Intel Z790/B760 or AMD X670/B650. Key features: VRM quality (power delivery to CPU), M.2 slots for NVMe SSDs, USB 3.2/4.0 ports, Wi-Fi 6E/7, RGB headers, and audio codecs. Form factors include ATX (standard), Micro-ATX (compact), and Mini-ITX (small builds). Match the socket to your CPU!",
+                    "Choosing a motherboard is crucial for system stability! Premium boards offer better VRMs (voltage regulation) for overclocking, more PCIe lanes for expansion cards, and enhanced audio. Check RAM support—DDR5 boards run newer, faster memory while DDR4 boards cost less. BIOS features matter: Q-Flash for easy updates, profiles for overclocking, and fan controls. Don't overlook connectivity: Ethernet speed (1Gb vs 2.5Gb), Thunderbolt ports, and rear I/O layout.",
+                    "Motherboards vary widely in features! Budget boards (~$100-150) handle basic needs, mid-range ($150-300) add better audio and networking, premium ($300+) include advanced overclocking and aesthetics. Important considerations: PCIe 4.0/5.0 support affects SSD and GPU speeds, SATA ports for extra drives, M.2 heatsinks prevent thermal throttling, and BIOS flashback allows CPU-less updates. Verify RAM compatibility and maximum capacity!"
+                ],
+                used: []
+            },
+            ram: {
+                responses: [
+                    "RAM is your system's short-term memory! DDR4 remains popular (3200-3600MHz sweet spot) while DDR5 offers higher speeds (4800-7200MHz+) for newer platforms. Capacity matters: 16GB minimum for gaming, 32GB for content creation, 64GB+ for professional workloads. Dual-channel configuration (2 or 4 sticks) doubles bandwidth. Check your motherboard's QVL (qualified vendor list) for compatibility and look for low CAS latency (CL16-CL18 for DDR4, CL30-CL36 for DDR5).",
+                    "Understanding RAM helps optimize performance! Speed (MHz) affects data transfer rate, but timings (CAS latency) determine access delay—both matter! Gaming sees diminishing returns above 3600MHz DDR4 or 6000MHz DDR5. RGB variants add aesthetics but cost more. Heat spreaders help with stability during heavy loads. Mix-matching RAM can work but risks compatibility issues—matched kits guarantee stability. XMP/EXPO profiles enable advertised speeds with one click in BIOS.",
+                    "RAM technology has advanced significantly! DDR5 brings on-die ECC (error correction), higher density per stick, and improved power management. For optimal performance: populate slots correctly (check manual—usually A2/B2 first), enable XMP/EXPO profiles, and ensure adequate airflow. Capacity vs speed trade-off: more RAM helps with multitasking and large files, faster RAM improves frame times in gaming. Monitor RAM usage—if consistently above 80%, consider upgrading capacity."
+                ],
+                used: []
+            },
+            storage: {
+                responses: [
+                    "Storage drives determine load times and capacity! NVMe SSDs use PCIe lanes for blazing speeds (7000+ MB/s sequential for PCIe 4.0/5.0), SATA SSDs max at 560 MB/s but cost less, and HDDs offer massive capacity cheaply (but slower). For OS and programs: 500GB-1TB NVMe SSD. For games/files: additional SSD or HDD. Look for DRAM cache on SSDs (improves longevity), TBW endurance rating, and 5-year warranties. M.2 form factor saves space!",
+                    "Let's explore storage options! NVMe drives vary by PCIe generation: Gen 3 (~3500 MB/s), Gen 4 (~7000 MB/s), Gen 5 (~12000 MB/s). Practical differences? Gen 3 handles gaming fine, Gen 4 helps with large file transfers and DirectStorage, Gen 5 is overkill for most users but future-proof. QLC NAND is cheaper but slower than TLC; avoid DRAMless drives for OS use. HDDs still excel for mass storage—7200 RPM preferred over 5400 RPM.",
+                    "Storage architecture impacts performance! Controllers (Phison E18, Samsung Elpis) manage data operations, NAND type (SLC fastest, TLC balanced, QLC cheapest) affects speed and endurance. SSD features to consider: hardware encryption, power loss protection, and thermal throttling. Hybrid approaches work well: NVMe for OS/apps, SATA SSD for games, HDD for backups. RAID configurations can mirror drives for redundancy or stripe for speed—weigh reliability vs performance needs."
+                ],
+                used: []
+            },
+            power: {
+                responses: [
+                    "Power supplies are critical yet often overlooked! Wattage needs depend on components: RTX 4090 systems need 1000W+, mid-range builds run fine on 650-750W. 80 Plus ratings indicate efficiency: Bronze (82-85%), Gold (87-90%), Platinum (89-92%), Titanium (90-94%). Modular PSUs let you use only needed cables, reducing clutter. Look for protections: OVP (over-voltage), UVP (under-voltage), OCP (over-current), OTP (over-temperature). Quality brands: Corsair, EVGA, Seasonic, be quiet!",
+                    "PSU selection affects system stability! Calculate wattage: add all components' TDP plus 20% headroom. Single +12V rail designs suit modern systems better than multi-rail. PCIe 5.0 connectors (12VHPWR) support latest GPUs with one cable versus multiple 8-pins. Fan size matters: 120mm-140mm fans stay quieter at lower RPMs. Semi-fanless modes (0 RPM at low load) reduce noise. Check cable length for large cases and warranty duration (7-10 years on premium units).",
+                    "Understanding PSU specs ensures reliability! ATX 3.0 standard introduces transient power handling for GPU spikes. Voltage regulation (±3% or better) maintains stable power delivery. Ripple suppression keeps electrical noise low. Capacitor quality (Japanese capacitors preferred) affects longevity. Efficiency curves peak around 50-80% load—oversizing wastes energy, undersizing stresses components. Modular vs non-modular: modular costs more but simplifies cable management. Always match PSU to GPU's power connector requirements!"
+                ],
+                used: []
+            },
+            compatibility: {
+                responses: [
+                    "Hardware compatibility is crucial for a stable build! Start with CPU socket—AMD uses AM4/AM5, Intel uses LGA1700/1200. RAM must match motherboard type (DDR4 vs DDR5) and speed support. GPU physical dimensions must fit your case (check clearance), and PCIe slot version (backward compatible). PSU needs correct wattage and cables (PCIe 8-pin for older GPUs, 12VHPWR for RTX 40-series). M.2 drives require available slots and supported protocols (NVMe vs SATA). Use PCPartPicker to verify compatibility automatically!",
+                    "Let me explain component interactions! CPUs and motherboards must share the same socket and chipset generation. BIOS updates sometimes add support for newer CPUs on older boards. RAM speed is limited by both CPU memory controller and motherboard—running DDR5-6400 on a DDR5-5600 max board defaults to 5600. GPU bottlenecking occurs when CPU can't keep up (or vice versa). PSU connectors must match: avoid adapters for GPU power. Cooler clearance affects RAM height and case width.",
+                    "Building a compatible system requires attention to detail! Case size determines motherboard form factor (ATX case fits ATX/mATX/ITX boards). Front panel connectors vary—ensure your case matches motherboard headers. RGB ecosystems often lock into brands (Corsair iCUE, ASUS Aura, MSI Mystic Light). Monitor refresh rate needs appropriate GPU output. Storage interfaces: ensure M.2 slots don't disable SATE ports (check manual). WiFi cards need free PCIe slots. Temperature management: ensure adequate fan headers and case airflow."
+                ],
+                used: []
+            },
+            gaming: {
+                responses: [
+                    "Gaming PCs need balanced specs! For 1080p 144Hz: Ryzen 5 7600X or i5-13600K, RTX 4060 Ti or RX 7700 XT, 16GB DDR5, 1TB NVMe SSD, 650W PSU (~$1000-1200). For 1440p 165Hz: Ryzen 7 7800X3D or i7-13700K, RTX 4070 Ti or RX 7900 XT, 32GB DDR5, 1TB Gen 4 SSD, 750W PSU (~$1500-1800). For 4K 120Hz: i9-13900K or Ryzen 9 7950X3D, RTX 4080/4090, 32GB DDR5, 2TB SSD, 1000W PSU (~$2500+). Don't forget quality peripherals!",
+                    "Optimizing for gaming involves several considerations! CPU matters for high refresh rates (240Hz+) and competitive gaming—prioritize clock speed and cache. GPU determines resolution and quality settings—more VRAM for high textures and ray tracing. Fast RAM reduces frame time variance (1% lows). NVMe SSDs with DirectStorage API will load game assets faster. Monitor your 1% and 0.1% lows, not just average FPS. Consider cooling: hot components throttle performance. RGB is optional but cable management improves airflow!",
+                    "Building a gaming rig balances performance and budget! Mid-range sweet spot (~$1200-1500) offers excellent 1440p gaming. Upgrade priority: GPU impacts frame rates most, CPU prevents bottlenecks, RAM beyond 16GB helps in some titles. Future-proofing: PCIe 4.0 SSD, DDR5 if on AM5/LGA1700, adequate PSU for GPU upgrades. Settings optimization: lower shadows and ambient occlusion for FPS gains. Competitive gamers prefer high refresh (240-360Hz) over resolution. Streaming requires stronger CPU or GPU encoding (NVENC/AMF)."
+                ],
+                used: []
+            },
+            general: {
+                responses: [
+                    "I'm here to help with all hardware questions! I can explain technical specifications, recommend components for different budgets, troubleshoot compatibility issues, compare products, discuss performance benchmarks, and guide you through build planning. What specific hardware topic interests you? Processors, graphics cards, motherboards, RAM, storage, power supplies, cooling, or complete system builds?",
+                    "Happy to assist with your hardware needs! Whether you're planning a new build, upgrading existing components, or just learning about PC hardware, I've got detailed knowledge on all major components. I can help match parts to your budget, explain technical terms, compare AMD vs Intel or NVIDIA vs AMD, and ensure everything works together. What would you like to know more about?",
+                    "Great to chat about hardware! I specialize in helping people understand computer components and make informed decisions. From entry-level budget builds to high-end workstations, I can provide detailed specifications, performance insights, and practical advice. Tell me about your use case—gaming, content creation, productivity, or general use—and I'll tailor my recommendations accordingly!"
+                ],
+                used: []
+            }
+        };
+
+        const conversationHistory = [];
+
+        function getResponse(userInput) {
+            const input = userInput.toLowerCase();
+            let category = 'general';
+
+            // Determine category based on keywords
+            if (input.includes('cpu') || input.includes('processor') || input.includes('ryzen') || input.includes('intel') || input.includes('core i')) {
+                category = 'processors';
+            } else if (input.includes('gpu') || input.includes('graphics') || input.includes('video card') || input.includes('rtx') || input.includes('radeon')) {
+                category = 'graphics';
+            } else if (input.includes('motherboard') || input.includes('mobo') || input.includes('chipset')) {
+                category = 'motherboards';
+            } else if (input.includes('ram') || input.includes('memory') || input.includes('ddr4') || input.includes('ddr5')) {
+                category = 'ram';
+            } else if (input.includes('storage') || input.includes('ssd') || input.includes('hdd') || input.includes('nvme') || input.includes('hard drive')) {
+                category = 'storage';
+            } else if (input.includes('psu') || input.includes('power supply') || input.includes('wattage')) {
+                category = 'power';
+            } else if (input.includes('compatible') || input.includes('compatibility') || input.includes('work together')) {
+                category = 'compatibility';
+            } else if (input.includes('gaming') || input.includes('game') || input.includes('fps') || input.includes('play')) {
+                category = 'gaming';
+            }
+
+            const responses = knowledgeBase[category].responses;
+            const used = knowledgeBase[category].used;
+
+            // Find an unused response
+            let availableResponses = responses.filter((r, idx) => !used.includes(idx));
+            
+            // If all responses have been used, reset the used array
+            if (availableResponses.length === 0) {
+                knowledgeBase[category].used = [];
+                availableResponses = responses;
+            }
+
+            // Select a random unused response
+            const randomIndex = Math.floor(Math.random() * availableResponses.length);
+            const selectedResponse = availableResponses[randomIndex];
+            
+            // Mark this response as used
+            const originalIndex = responses.indexOf(selectedResponse);
+            knowledgeBase[category].used.push(originalIndex);
+
+            return selectedResponse;
+        }
+
+        function addMessage(text, isUser) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+            bubble.textContent = text;
+            
+            messageDiv.appendChild(bubble);
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            addMessage(message, true);
+            conversationHistory.push({role: 'user', message: message});
+            input.value = '';
+            
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = getResponse(message);
+                addMessage(response, false);
+                conversationHistory.push({role: 'bot', message: response});
+            }, 1000 + Math.random() * 1000);
+        }
+
+        function askAboutProduct(product) {
+            document.getElementById('chatInput').value = `Tell me about ${product}`;
+            sendMessage();
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
